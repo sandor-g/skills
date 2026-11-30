@@ -6,6 +6,8 @@ Agent skills for design and product work. They work in **Cursor**, **Claude Code
 
 - [**ambition**](skills/ambition/SKILL.md): Type `/ambition` when a task feels too small. It reads the chat and the project, then pushes in three directions: altitude (the outcome the task serves), depth (the raw material and methods a field's best expert would use) and range (what another field would bring). It replies with three to five ranked ideas, each specific enough to act on, and the evidence that would show it worked. It never runs on its own and doesn't start the work until you pick an idea.
 
+- [**design-canvas**](skills/design-canvas/SKILL.md): Lay out ideas on a canvas, mark them up and hand the notes back to the agent. Compare design options side by side, or see what the product really returns, as a quiet, minimal page in your prototype app built from its real components. Comes with a quality bar for the page and, where the app has an annotation layer, a way to pin comments, draw and point with arrows, and copy one message back to the agent.
+
 ## Install
 
 ```bash
