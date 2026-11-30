@@ -69,6 +69,9 @@ Every reply should be simple enough to read once and get. The user should finish
 - **Read it back once.** Before sending, reread it as someone seeing it for the first time, and rewrite any sentence that
   needs a second read.
 
+All of this fits inside the one-minute budget: restate the task once, in one sentence, and define only the terms the user
+hasn't used themselves.
+
 ## Response format
 
 Keep it readable in about a minute. Lead each idea with a plain headline, and give each reason in a full sentence.
