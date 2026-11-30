@@ -1,0 +1,23 @@
+# Skills
+
+Agent skills for design and product work. They work in **Cursor**, **Claude Code** and **Codex**: one folder per skill, one `SKILL.md` each.
+
+## Skills
+
+- [**ambition**](skills/ambition/SKILL.md): Type `/ambition` when a task feels too small. It reads the chat and the project, then pushes in three directions: altitude (the outcome the task serves), depth (the raw material and methods a field's best expert would use) and range (what another field would bring). It replies with three to five ranked ideas, each specific enough to act on, and the evidence that would show it worked. It never runs on its own and doesn't start the work until you pick an idea.
+
+## Install
+
+```bash
+git clone https://github.com/sandor-g/skills.git ~/skills && ~/skills/install.sh
+```
+
+Every skill is symlinked into `~/.cursor/skills/`, `~/.claude/skills/` and, when Codex is installed, `~/.codex/skills/`. Update with `git pull` in `~/skills`; because the installs are links, every agent gets the new version at once. Start a new chat afterwards, since agents read their skills folder at session start.
+
+To install for one agent only:
+
+```bash
+~/skills/install.sh ~/.cursor/skills
+```
+
+On Windows, or anywhere symlinks are awkward, copy `skills/<name>/` into the agent's skills folder instead.
