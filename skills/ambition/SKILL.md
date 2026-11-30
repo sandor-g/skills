@@ -1,6 +1,6 @@
 ---
 name: ambition
-description: Push the user to be more ambitious about whatever they are working on. Reads the chat history and the project context, generates pushes on altitude, depth and range, filters them through how a field-leading professional would approach the work, and returns a short ranked list of the highest-impact ideas with why each matters. Runs only when the user types /ambition.
+description: Push the user to be more ambitious about whatever they are working on. Reads the chat history and the project context, generates pushes on altitude, depth and range, filters them through how a field-leading professional would approach the work, and returns a short ranked list of the highest-impact ideas with why each matters, explained bottom up in plain, simple English. Runs only when the user types /ambition.
 disable-model-invocation: true
 ---
 
@@ -54,6 +54,20 @@ Work this step out privately; only its results reach the reply.
    Keep the top 3 to 5. Together they must cover altitude, depth and range at least once each, and coverage beats raw
    impact order: if the strongest ideas all come from one direction, keep the best idea from each other direction. If a
    direction has no strong idea, say so in its place rather than padding; that note does not count toward the 3 to 5.
+
+## How to write it
+
+Every reply should be simple enough to read once and get. The user should finish it thinking "I really get it this time."
+
+- **Bottom up.** Start from what the user already knows: the task in their own words. Build up one step at a time, and
+  make each sentence rest only on what came before it. Never lean on an idea you haven't explained yet.
+- **Plain, simple English.** Everyday words, short sentences, one idea per sentence. No jargon; if a technical term is
+  unavoidable, say what it means in the same sentence.
+- **Concrete before abstract.** Name the real thing first (this screen, this dataset, this person), then any general
+  point. Where an idea could be read two ways, give a small example.
+- **Say why it matters.** Each idea says what changes for the user if they do it, in terms of the outcome they care about.
+- **Read it back once.** Before sending, reread it as someone seeing it for the first time, and rewrite any sentence that
+  needs a second read.
 
 ## Response format
 
