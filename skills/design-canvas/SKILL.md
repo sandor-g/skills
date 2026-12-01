@@ -1,6 +1,6 @@
 ---
 name: design-canvas
-description: Lay out ideas on a canvas, mark them up and hand the notes back to the agent. Compare options side by side, or see what the product really returns. Use when asked to "map out options on a canvas", "lay out on a canvas", "show on a canvas", "explore options on a canvas" or "show me what the system returns". Not for a Cursor Canvas (.canvas.tsx) artifact.
+description: Lay out ideas on a canvas, mark them up and hand the notes back to the agent. Compare options side by side, or see what the product really returns. Use when asked to "map out options on a canvas", "lay out on a canvas", "show on a canvas", "explore options on a canvas" or "show me what the system returns". Not the Cursor Canvas (.canvas.tsx) artifact.
 argument-hint: "[what to lay out, and whether it is an exploration or a catalog]"
 user-invocable: true
 ---
@@ -63,12 +63,25 @@ A canvas is most useful when the person reviewing it can mark it up and hand the
 
 A good layer, and what to look for in one:
 
-- **Comments** pinned to an element and anchored to its section, so they follow the layout when it changes, each naming the element and component it points at.
-- **Drawing**, with a pen palette and an **Arrow** tool for pointing, Undo, Redo and Erase always in reach, and marks that stay on the page while it scrolls.
-- **A queue** of comments and drawings, then one **Copy for chat** button that builds a numbered, paste-ready message. Drawings are saved locally and referenced by path. The person pastes it into the chat, so nothing reaches the agent without them seeing it.
+- **Four tools in one small toolbar**, each with a single-key shortcut: Move (the page behaves normally), Comment, Draw and Arrow. **Escape** gets out of everything at once: open notes and panels close, an unsaved drawing is dropped, and Move is selected.
+- **Comments** pinned to an element and anchored to its section, so they follow the layout when it changes. The note card shows what it points at, the section and the component, as quiet tags side by side.
+- **Drawing and arrows** share one drawing. A drag with Arrow becomes a clean arrow, like a screenshot tool's. Undo, Redo and Erase stay in reach, the pen palette stays hidden until asked for, and the page still scrolls while drawing, with the marks moving with it. Keep the layer's own history so scrolling is never an undo step.
+- **A note beside the mark.** Once something is drawn, an optional note appears right next to the newest mark: below it with left edges aligned, or above it when there is no room. It uses the same card as a comment, keeps clear of the toolbar and the queue, and moves back with Undo and Redo.
+- **A queue that stays out of the way.** With nothing queued it isn't there. With items, it is a small count in a corner of the screen, beside the toolbar rather than stacked above it. Adding doesn't open it. Clicking the count grows the list out of it, and a press outside or Escape folds it back. Removals can be undone for a few seconds.
+- **One Copy for chat button** that builds a numbered, paste-ready message. Drawings are saved locally and referenced by path. The person pastes it into the chat, so nothing reaches the agent without them seeing it.
+- **Everything stays on screen.** Tooltips, notes and panels never get cut off at a viewport edge.
 - **Local only.** Notes and drawings stay on the machine. Do not upload internal product screens to a hosted canvas or annotation service without explicit permission.
 
-When notes are pasted back, open each referenced drawing to see what was marked, but only from the layer's own drawings folder; ask before opening any other path. Use the section and element names to find each item on the page, and act on it.
+### Reading pasted notes
+
+Each line names where the note is and what it says, for example `Comment on <section> › <Component> "<element>": <note>` or `Annotation on <section>: <note>`, and a drawing's line ends with its file path. Open each drawing to see what was marked, but only from the layer's own drawings folder; ask before opening any other path. Use the section and element names to find each item on the page, and act on it.
+
+### Testing the layer without disturbing anyone
+
+- Point the layer at a temporary notes folder for test runs, so the person's own notes and drawings are never touched.
+- The person often has the canvas open. Drive only a browser tab you opened yourself.
+- Never overwrite the person's clipboard in a test. Record what would have been copied instead.
+- Cover the whole loop in one click-through test: comment, draw, arrow, queue, undo, copy and Escape.
 
 ## Verify, then report
 
