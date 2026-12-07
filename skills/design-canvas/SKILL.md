@@ -92,21 +92,19 @@ A good layer, and what to look for in one:
 - **A note beside the mark.** Once something is drawn, an optional note appears right next to the newest mark: below it with left edges aligned, or above it when there is no room. It uses the same card as a comment, keeps clear of the toolbar and the queue, and moves back with Undo and Redo.
 - **Inspect** picks any element with a click (the page's own clicks and hover styles hold still meanwhile) and opens a panel to change its spacing, display, fill and border live. Values show as the design system's tokens where they are one, and a value off the system is flagged. Typing a token's short name, stepping with the arrow keys or dragging the margin and padding bands on the page all snap to tokens. Each change can come off on its own, Undo and Redo cover them, and an optional comment travels with the element's edits. Every edited element becomes one item in the queue, naming the source file and line that rendered it.
 - **A queue that stays out of the way.** With nothing queued it isn't there. With items, it is a small count in a corner of the screen, beside the toolbar rather than stacked above it. Adding doesn't open it. Clicking the count grows the list out of it, and a press outside or Escape folds it back. Removals can be undone for a few seconds.
-- **Two ways to hand it over**, both chosen by the person. **Save for agent** writes the queue to a notes file on the machine and asks them to type `sc` in the chat. **Copy for chat** builds a numbered, paste-ready message for any chat. Drawings are saved locally and referenced by path. Either way, nothing reaches the agent until the person types `sc` or pastes.
+- **One way to hand it over: copy and paste.** **Copy for chat** builds one numbered, paste-ready message for any chat, so there is nothing to type or remember. Drawings are saved locally and referenced by path. Nothing reaches the agent until the person pastes it. A notes file read on a typed shortcut, and notes passed through hidden chat context, were both tried and dropped: pasting is simpler, and the person can see exactly what was sent.
 - **Everything stays on screen.** Tooltips, notes and panels never get cut off at a viewport edge.
 - **Local only.** Notes, edits and drawings stay on the machine. Do not upload internal product screens to a hosted canvas or annotation service without explicit permission.
 
 ### Reading notes
 
-On `sc`, read the open notes the layer saved for this project, act on every one, then mark each resolved with a one-line reply, using whatever command the layer provides for that. A pasted message carries the same items without ids.
-
-Each item names where it is and what it says, for example `Comment on <section> › <Component> "<element>": <note>` or `Annotation on <section>: <note>`, and a drawing's line ends with its file path. An `Edit on …` item lists the source file and line that rendered the element, its selector, one `- <property>: <before> (<computed>) → <after>` line per change and an optional note. Write each edit into that source with the same tokens. When the source is a shared component, change the caller unless the note asks for every use to change.
+Each pasted item names where it is and what it says, for example `Comment on <section> › <Component> "<element>": <note>` or `Annotation on <section>: <note>`, and a drawing's line ends with its file path. An `Edit on …` item lists the source file and line that rendered the element, its selector, one `- <property>: <before> (<computed>) → <after>` line per change and an optional note. Write each edit into that source with the same tokens. When the source is a shared component, change the caller unless the note asks for every use to change.
 
 Open each drawing to see what was marked, but only from the layer's own drawings folder; ask before opening any other path. Use the section and element names to find each item on the page, and act on it.
 
 ### Testing the layer without disturbing anyone
 
-- Point the layer at a temporary notes folder for test runs, so the person's own notes and drawings are never touched.
+- Point the layer at a temporary folder for test runs, so the person's own drawings are never touched.
 - The person often has the canvas open. Drive only a browser tab you opened yourself.
 - Never overwrite the person's clipboard in a test. Record what would have been copied instead.
 - Cover the whole loop in click-through tests: comment, draw, arrow, queue, undo, copy and Escape, then inspect: pick, edit, drag, reset, undo and copy.

@@ -47,5 +47,5 @@ When you want to see the steps of a journey in order. This is the newest layout.
 
 ## After it's built
 
-- Mark it up with Comment, Draw or Arrow, or pick an element with Inspect and change its spacing, fill or border live. Then press Save for agent and type `sc` in the chat, or press Copy for chat and paste the message.
+- Mark it up with Comment, Draw or Arrow, or pick an element with Inspect and change its spacing, fill or border live. Then press Copy for chat and paste the message into the chat.
 - To pick a winner from variants, say which one to keep, for example "keep B and remove the rest".
