@@ -1,0 +1,161 @@
+{
+  "schema": "dev-mode-catalog/1",
+  "name": "Acme UI",
+  "version": "3.2.0",
+  "classPrefix": "acme-",
+  "code": { "package": "@acme/ui" },
+  "components": [
+    {
+      "key": "Button",
+      "title": "Button",
+      "purpose": "Starts an action. One primary button per view.",
+      "configurations": [
+        { "name": "variant", "type": "enum", "options": ["primary", "secondary", "ghost"], "default": "primary" },
+        { "name": "size", "type": "enum", "options": ["sm", "md", "lg"], "default": "md" },
+        { "name": "disabled", "type": "boolean", "default": false },
+        { "name": "label", "type": "string" }
+      ],
+      "parts": [
+        { "name": "label", "kind": "text" },
+        { "name": "icon", "kind": "glyph" }
+      ],
+      "implementation": {
+        "components": ["AcmeButton"],
+        "parity": "exact",
+        "verification": "source-observed",
+        "source": "packages/react/src/AcmeButton.tsx",
+        "variants": {
+          "variant": { "ghost": { "components": ["AcmeButton"], "parity": "close", "differences": ["Ghost is `appearance=\"plain\"` in Acme React."] } }
+        }
+      }
+    },
+    {
+      "key": "IconButton",
+      "title": "Icon button",
+      "purpose": "An action shown only as an icon, with an accessible label.",
+      "configurations": [
+        { "name": "size", "type": "enum", "options": ["sm", "md"], "default": "md" },
+        { "name": "label", "type": "string" }
+      ],
+      "parts": [{ "name": "icon", "kind": "glyph" }],
+      "implementation": { "components": ["AcmeIconButton"], "parity": "exact", "verification": "candidate" }
+    },
+    {
+      "key": "TextField",
+      "title": "Text field",
+      "purpose": "Single-line text entry with a label and optional help or error text.",
+      "configurations": [
+        { "name": "required", "type": "boolean", "default": false },
+        { "name": "invalid", "type": "boolean", "default": false }
+      ],
+      "parts": [
+        { "name": "label", "kind": "text" },
+        { "name": "input", "kind": "container", "selector": "input" },
+        { "name": "help", "kind": "text" }
+      ],
+      "implementation": { "components": ["AcmeTextField"], "parity": "close", "verification": "candidate", "differences": ["Help text is a `description` prop in Acme React."] }
+    },
+    {
+      "key": "Checkbox",
+      "title": "Checkbox",
+      "purpose": "Turns one option in a list on or off; the change applies on submit.",
+      "configurations": [
+        { "name": "checked", "type": "boolean", "default": false, "attribute": "aria-checked" }
+      ],
+      "parts": [
+        { "name": "box", "kind": "container" },
+        { "name": "label", "kind": "text" }
+      ],
+      "implementation": { "components": ["AcmeCheckbox"], "parity": "exact", "verification": "candidate" }
+    },
+    {
+      "key": "Switch",
+      "title": "Switch",
+      "purpose": "Turns a setting on or off immediately.",
+      "configurations": [
+        { "name": "selected", "type": "boolean", "default": false },
+        { "name": "labelPosition", "type": "enum", "options": ["start", "end"], "default": "end" }
+      ],
+      "parts": [
+        { "name": "label", "kind": "text" },
+        { "name": "track", "kind": "container" },
+        { "name": "thumb", "kind": "container" }
+      ],
+      "implementation": { "components": ["AcmeSwitch"], "parity": "close", "verification": "candidate", "differences": ["Acme React has no start label position; wrap it in a row."] }
+    },
+    {
+      "key": "Badge",
+      "title": "Badge",
+      "purpose": "A short status or count attached to another element.",
+      "configurations": [
+        { "name": "tone", "type": "enum", "options": ["neutral", "positive", "critical"], "default": "neutral" },
+        { "name": "label", "type": "string" }
+      ],
+      "parts": [{ "name": "label", "kind": "text" }],
+      "implementation": { "components": ["AcmeBadge"], "parity": "exact", "verification": "candidate" }
+    },
+    {
+      "key": "Card",
+      "title": "Card",
+      "purpose": "Groups content about one subject on a raised surface.",
+      "configurations": [
+        { "name": "padded", "type": "boolean", "default": true }
+      ],
+      "parts": [
+        { "name": "media", "kind": "slot" },
+        { "name": "content", "kind": "slot" }
+      ],
+      "implementation": { "components": ["AcmeCard", "AcmeCardBody"], "parity": "composition", "verification": "candidate" }
+    },
+    {
+      "key": "Alert",
+      "title": "Alert",
+      "purpose": "A message about the whole page or section, with an optional action.",
+      "configurations": [
+        { "name": "tone", "type": "enum", "options": ["info", "positive", "critical"], "default": "info" }
+      ],
+      "parts": [
+        { "name": "icon", "kind": "glyph" },
+        { "name": "content", "kind": "text" },
+        { "name": "action", "kind": "instance" }
+      ],
+      "implementation": { "components": [], "parity": "gap", "verification": "source-observed", "source": "packages/react/src/index.ts", "guidance": "Acme React has no alert yet; build it from AcmeCard and AcmeButton and record the gap." }
+    }
+  ],
+  "tokens": {
+    "prefixes": {
+      "color": "--acme-color-",
+      "spacing": "--acme-space-",
+      "radius": "--acme-radius-",
+      "typography": "--acme-type-"
+    },
+    "stylesheets": ["acme-tokens.css", "node_modules/@acme/ui/"],
+    "values": [
+      { "name": "--acme-color-primary", "value": "#4f46e5", "dark": "#a5b4fc", "role": "color", "description": "Actions and selection" },
+      { "name": "--acme-color-on-primary", "value": "#ffffff", "dark": "#1e1b4b", "role": "color", "description": "Text and icons on primary" },
+      { "name": "--acme-color-surface", "value": "#ffffff", "dark": "#18181b", "role": "color", "description": "Page and card background" },
+      { "name": "--acme-color-on-surface", "value": "#18181b", "dark": "#fafafa", "role": "color", "description": "Body text" },
+      { "name": "--acme-color-positive", "value": "#15803d", "dark": "#4ade80", "role": "color" },
+      { "name": "--acme-color-critical", "value": "#b91c1c", "dark": "#f87171", "role": "color" },
+      { "name": "--acme-space-1", "value": "4px", "role": "spacing" },
+      { "name": "--acme-space-2", "value": "8px", "role": "spacing" },
+      { "name": "--acme-space-3", "value": "12px", "role": "spacing" },
+      { "name": "--acme-space-4", "value": "16px", "role": "spacing" },
+      { "name": "--acme-space-6", "value": "24px", "role": "spacing" },
+      { "name": "--acme-space-8", "value": "32px", "role": "spacing" },
+      { "name": "--acme-radius-sm", "value": "4px", "role": "radius" },
+      { "name": "--acme-radius-md", "value": "8px", "role": "radius" },
+      { "name": "--acme-radius-lg", "value": "16px", "role": "radius" },
+      { "name": "--acme-type-body-font-size", "value": "16px", "role": "typography" },
+      { "name": "--acme-type-body-line-height", "value": "24px", "role": "typography" }
+    ]
+  },
+  "icons": { "holder": ".acme-icon", "nameAttribute": "data-icon", "prefix": "acme-icon-" },
+  "implementation": {
+    "name": "Acme React",
+    "package": "@acme/react",
+    "repository": "github.com/acme/acme-react",
+    "revision": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b",
+    "elements": { "button": "Button", "input": "TextField" }
+  }
+}

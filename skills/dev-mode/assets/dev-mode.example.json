@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "project": "Trips sample app",
+  "designSystem": "design-system.json",
+  "components": [
+    {
+      "name": "PrimaryButton",
+      "source": "src/components/PrimaryButton.tsx",
+      "match": {
+        "selector": ".pb"
+      },
+      "system": "Button",
+      "confidence": "close",
+      "props": {
+        "variant": {
+          "classes": {
+            "pb--ghost": "ghost",
+            "pb--quiet": "secondary"
+          },
+          "default": "primary"
+        },
+        "disabled": {
+          "attr": "disabled",
+          "default": "false"
+        },
+        "label": {
+          "text": ".pb__text"
+        }
+      },
+      "parts": {
+        "label": ".pb__text",
+        "icon": ".pb__icon"
+      },
+      "notes": "Pill radius and the brand accent are local tokens. Size is not mapped: the local buttons are 30 and 40 px tall, and Acme UI sizes by height, so pick the size against the system's spec."
+    },
+    {
+      "name": "Toggle",
+      "source": "src/components/Toggle.tsx",
+      "match": {
+        "selector": ".toggle"
+      },
+      "system": "Switch",
+      "confidence": "close",
+      "props": {
+        "selected": {
+          "attr": "aria-checked",
+          "in": "[role=switch]",
+          "default": "false"
+        },
+        "labelPosition": {
+          "value": "start"
+        }
+      },
+      "parts": {
+        "label": ".toggle__label",
+        "track": "[role=switch]",
+        "thumb": ".toggle__thumb"
+      },
+      "notes": "The switch sits before its label; Acme UI defaults to after."
+    },
+    {
+      "name": "Banner",
+      "source": "src/components/Banner.tsx",
+      "match": {
+        "selector": ".banner"
+      },
+      "system": "Alert",
+      "confidence": "partial",
+      "props": {
+        "tone": {
+          "attr": "data-tone",
+          "values": {
+            "warning": null,
+            "success": "positive"
+          }
+        }
+      },
+      "parts": {
+        "content": ".banner__body"
+      },
+      "notes": "Warning banners have no Alert tone, so the warning tone is left unmapped. The bold title has no Alert anatomy part."
+    },
+    {
+      "name": "StatusDot",
+      "source": "src/components/StatusDot.tsx",
+      "match": {
+        "selector": ".status-dot"
+      },
+      "system": null,
+      "notes": "A presence dot beside the user's name. No Acme UI component covers presence; record it as a system gap."
+    }
+  ],
+  "tokens": {
+    "--brand-accent": "--acme-color-primary",
+    "--brand-paper": "--acme-color-surface",
+    "--space-sm": "--acme-space-2",
+    "--space-md": "--acme-space-4"
+  },
+  "controls": [
+    {
+      "type": "segmented",
+      "section": "Variants",
+      "label": "Results layout",
+      "param": "layout",
+      "options": [
+        {
+          "value": "list",
+          "label": "List"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        }
+      ]
+    },
+    {
+      "type": "slider",
+      "section": "Layout",
+      "label": "Columns",
+      "cssVar": "--columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "unit": ""
+    },
+    {
+      "type": "slider",
+      "section": "Layout",
+      "label": "Content width",
+      "cssVar": "--content-width",
+      "min": 640,
+      "max": 1280,
+      "step": 40,
+      "unit": "px",
+      "default": 960
+    },
+    {
+      "type": "toggle",
+      "section": "Layout",
+      "label": "Compact density",
+      "attribute": "data-density",
+      "on": "compact",
+      "off": "comfortable"
+    },
+    {
+      "type": "toggle",
+      "section": "Layout",
+      "label": "Show promo",
+      "className": "has-promo",
+      "target": ".results",
+      "default": true
+    },
+    {
+      "type": "slider",
+      "section": "Spacing",
+      "label": "Card gap",
+      "cssVar": "--card-gap",
+      "min": 8,
+      "max": 32,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "slider",
+      "section": "Spacing",
+      "label": "Card radius",
+      "cssVar": "--card-radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "slider",
+      "section": "Type",
+      "label": "Title size",
+      "cssVar": "--title-size",
+      "min": 16,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "section": "Type",
+      "label": "Accent",
+      "cssVar": "--brand-accent",
+      "default": "#4f46e5"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "dev-handoff/1",
+  "title": "Trips search results",
+  "fidelity": "ready-for-dev",
+  "source": {
+    "repository": "github.com/your-org/trips-prototype",
+    "branch": "search-results",
+    "revision": "4f3b4ad3c1e2d9a8b7c6d5e4f3a2b1c0d9e8f7a6",
+    "revisionCommittedAt": "2026-10-08T09:30:00+01:00",
+    "route": "/?layout=list",
+    "publishedUrl": "https://example.com/trips-search-results/"
+  },
+  "target": {
+    "repository": "github.com/acme/acme-react",
+    "package": "@acme/react",
+    "revision": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b"
+  },
+  "decisions": [
+    {
+      "target": { "component": "PrimaryButton" },
+      "property": "height",
+      "value": "48 px",
+      "rationale": "Matches the destination field, so the search row reads as one control",
+      "by": "Trips design",
+      "date": "2026-10-08"
+    },
+    {
+      "target": { "selector": ".results" },
+      "property": "gap",
+      "value": "16 px",
+      "rationale": "Cards need room for the deal badge that overlaps their top edge",
+      "by": "Trips design",
+      "date": "2026-10-08",
+      "link": "https://example.com/decisions/results-spacing"
+    }
+  ],
+  "acceptanceCriteria": [
+    "Pressing Search updates the results without moving the search row."
+  ],
+  "openQuestions": [
+    "What does the page show when no trip matches?"
+  ]
+}
